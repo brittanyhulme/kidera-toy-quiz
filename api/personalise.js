@@ -40,7 +40,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         // Sonnet follows the quiz's hard rules (no mouthing, no health claims,
         // only real product features) far more reliably than Haiku did.
-        model: "claude-sonnet-4-5-20250929",
+        model: "claude-sonnet-5-5",
         max_tokens: Math.min(max_tokens || 1400, 2000), // safety cap
         messages,
       }),
