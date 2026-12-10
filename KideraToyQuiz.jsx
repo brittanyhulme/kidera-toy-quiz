@@ -16,13 +16,23 @@ const MUTED    = "#6B7280";
 const BORDER   = "#E8E4DA";
 
 // ─── AFFILIATE ────────────────────────────────────────────────────────────────
-const AFFILIATE_TAG = "brittanyot0c-22";
+// The quiz has its own tracking ID (created 10 Dec 2026) so quiz earnings show
+// separately from the blog guides (brittanyot0c-22) in Amazon Associates.
+const AFFILIATE_TAG = "kideraquiz-22";
 
 // Build a verified Amazon AU link. For products with confirmed ASINs use /dp/,
 // for everything else use a search link so it always works.
 function buildUrl(toy) {
-  // Prefer the real affiliate link from the spreadsheet
-  if (toy.afflink) return toy.afflink;
+  // Prefer the real affiliate link from the spreadsheet, switched to the quiz tag.
+  // Short links (amzn.to, link.amazon) carry the main tag inside the redirect and
+  // can't be re-tagged here, so those few still credit brittanyot0c-22.
+  if (toy.afflink) {
+    if (/^https:\/\/www\.amazon\.com\.au\//.test(toy.afflink)) {
+      if (/[?&]tag=/.test(toy.afflink)) return toy.afflink.replace(/([?&]tag=)[^&#]*/, "$1" + AFFILIATE_TAG);
+      return toy.afflink + (toy.afflink.indexOf("?") > -1 ? "&" : "?") + "tag=" + AFFILIATE_TAG;
+    }
+    return toy.afflink;
+  }
   // Then a direct /dp/ link if we have a real ASIN
   if (toy.asin) return `https://www.amazon.com.au/dp/${toy.asin}?tag=${AFFILIATE_TAG}`;
   // Otherwise a search link so it always works
