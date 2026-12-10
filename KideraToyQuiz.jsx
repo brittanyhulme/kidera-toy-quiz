@@ -25,7 +25,8 @@ const AFFILIATE_TAG = "kideraquiz-22";
 function buildUrl(toy) {
   // Prefer the real affiliate link from the spreadsheet, switched to the quiz tag.
   // Short links (amzn.to, link.amazon) carry the main tag inside the redirect and
-  // can't be re-tagged here, so those few still credit brittanyot0c-22.
+  // can't be re-tagged here. All 90 were swapped for full links on 10 Dec 2026,
+  // so add new picks as full amazon.com.au/dp/ links, never short links.
   if (toy.afflink) {
     if (/^https:\/\/www\.amazon\.com\.au\//.test(toy.afflink)) {
       if (/[?&]tag=/.test(toy.afflink)) return toy.afflink.replace(/([?&]tag=)[^&#]*/, "$1" + AFFILIATE_TAG);
@@ -80,8 +81,8 @@ const PRODUCTS = [
   {"id": "p356", "name": "Bluey and Bingo Supermarket Playset", "age_min": 36, "age_max": 59, "dev_areas": ["fine", "cognitive", "social", "language"], "tags": ["pretend-play", "role-play"], "price": 84.95, "asin": "B0DQ6R6CXX", "afflink": "https://www.amazon.com.au/dp/B0DQ6R6CXX?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81MQkNfDUTL.jpg", "note": "Kids often play out going to the shops, because they're often going with a family member.", "search": "Bluey and Bingo Supermarket Playset"},
   {"id": "p357", "name": "Bluey Wooden Tea Party Set", "age_min": 36, "age_max": 59, "dev_areas": ["fine", "cognitive", "social", "language"], "tags": ["art", "cooking", "craft", "creative", "pretend-play", "role-play"], "price": 39.95, "asin": "B0BZZZLN8K", "afflink": "https://www.amazon.com.au/dp/B0BZZZLN8K?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/71z0CUQUJgL._AC_SL1500_.jpg", "note": "Eating and drinking is one of the first scenes kids play out. Get more use out of it by playing cafés, where they bring you your coffee or tea order.", "search": "Bluey Wooden Tea Party Set"},
   {"id": "p358", "name": "Bluey XL House Playset", "age_min": 36, "age_max": 59, "dev_areas": ["fine", "cognitive", "social", "language"], "tags": ["pretend-play", "role-play"], "price": 229.13, "asin": "B09Q4JP1XL", "afflink": "https://www.amazon.com.au/dp/B09Q4JP1XL?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81ENmPTAaaL.jpg", "note": "As kids' play gets more complicated, they need a bigger scene. A playhouse or dollhouse is a great way to do that, with bigger stories where the characters play out their day in a house.", "search": "Bluey XL House Playset"},
-  {"id": "p359", "name": "Connetix 47 Piece Ball Run Launcher Pack", "age_min": 36, "age_max": 59, "dev_areas": ["gross", "fine", "cognitive", "selfcare"], "tags": ["blocks-tiles", "cause-effect", "constructive", "gross", "movement", "open-ended", "outdoor", "problem-solving", "sports"], "price": 75.0, "asin": "", "afflink": "https://link.amazon/B09GT3jDu", "img": "https://m.media-amazon.com/images/I/61FHULJNkLL._AC_SL1500_.jpg", "note": "Build a run, launch the ball, see if it works, make an adjustment.", "search": "Connetix 47 Piece Ball Run Launcher Pack"},
-  {"id": "p360", "name": "Crayola Color Wonder Mess Free Colouring", "age_min": 36, "age_max": 59, "dev_areas": ["fine", "sensory", "cognitive", "regulation"], "tags": ["art", "creative", "drawing", "mark-making"], "price": 29.56, "asin": "", "afflink": "https://link.amazon/B00RyONZr", "img": "https://m.media-amazon.com/images/I/81qrREEpczL.jpg", "note": "A similar idea to Water Wow. If you like the sound of that but don't want water everywhere, this is a good pick. The colour only shows up on the special paper.", "search": "Crayola Color Wonder Mess Free Colouring"},
+  {"id": "p359", "name": "Connetix 47 Piece Ball Run Launcher Pack", "age_min": 36, "age_max": 59, "dev_areas": ["gross", "fine", "cognitive", "selfcare"], "tags": ["blocks-tiles", "cause-effect", "constructive", "gross", "movement", "open-ended", "outdoor", "problem-solving", "sports"], "price": 75.0, "asin": "B0BLCPYDL5", "afflink": "https://www.amazon.com.au/dp/B0BLCPYDL5?tag=kideraquiz-22", "img": "https://m.media-amazon.com/images/I/61FHULJNkLL._AC_SL1500_.jpg", "note": "Build a run, launch the ball, see if it works, make an adjustment.", "search": "Connetix 47 Piece Ball Run Launcher Pack"},
+  {"id": "p360", "name": "Crayola Color Wonder Mess Free Colouring", "age_min": 36, "age_max": 59, "dev_areas": ["fine", "sensory", "cognitive", "regulation"], "tags": ["art", "creative", "drawing", "mark-making"], "price": 29.56, "asin": "B084Y3DLFJ", "afflink": "https://www.amazon.com.au/dp/B084Y3DLFJ?tag=kideraquiz-22", "img": "https://m.media-amazon.com/images/I/81qrREEpczL.jpg", "note": "A similar idea to Water Wow. If you like the sound of that but don't want water everywhere, this is a good pick. The colour only shows up on the special paper.", "search": "Crayola Color Wonder Mess Free Colouring"},
   {"id": "p361", "name": "Hape Dynamo Dominoes", "age_min": 36, "age_max": 59, "dev_areas": ["fine", "cognitive"], "tags": ["board-game", "turn-taking"], "price": 69.99, "asin": "B07CM7D8WM", "afflink": "https://www.amazon.com.au/dp/B07CM7D8WM?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/71gZ0Uk0f0L._AC_UL480_FMwebp_QL65_.jpg", "note": "Not just a regular domino set. It comes with extras like a bell and stairs, for kids who love to build things and knock them over.", "search": "Hape Dynamo Dominoes"},
   {"id": "p362", "name": "KidBloom Kids Pretend Tool Set", "age_min": 36, "age_max": 59, "dev_areas": ["fine", "cognitive", "social", "language"], "tags": ["art", "craft", "creative", "open-ended", "pretend-play", "role-play", "tool-use"], "price": 31.99, "asin": "B0F6CF58MF", "afflink": "https://www.amazon.com.au/dp/B0F6CF58MF?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81q9dYLqn+L.jpg", "note": "The costume turns them into a tradie, a mechanic, maybe an electrician.", "search": "KidBloom Kids Pretend Tool Set"},
   {"id": "p363", "name": "Kinetic Sand Construction Site Folding Sandbox", "age_min": 36, "age_max": 59, "dev_areas": ["fine", "sensory", "social", "language", "regulation", "selfcare"], "tags": ["constructive", "messy", "open-ended", "sand", "sensory", "tactile"], "price": 39.0, "asin": "B084BNW2PW", "afflink": "https://www.amazon.com.au/dp/B084BNW2PW?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81s6oint9sL.jpg", "note": "Sensory play that packs away into its own box, with trucks for pretend play.", "search": "Kinetic Sand Construction Site Folding Sandbox"},
@@ -125,7 +126,7 @@ const PRODUCTS = [
   {"id": "p401", "name": "Makedo Cardboard Construction Tool Kit", "age_min": 48, "age_max": 59, "dev_areas": ["fine", "cognitive", "social"], "tags": ["constructive", "open-ended", "vehicles"], "price": 38.5, "asin": "", "afflink": "https://amzn.to/4pp6l7w", "img": "https://m.media-amazon.com/images/I/718oba1zzML._AC_SL1500_.jpg", "note": "Cardboard construction for little engineers. Creativity, teamwork and sustainable play.", "search": "Makedo Cardboard Construction Tool Kit"},
   {"id": "p402", "name": "Melissa & Doug Julia Magnetic Dress-Up", "age_min": 48, "age_max": 71, "dev_areas": ["fine", "cognitive", "social", "language", "selfcare"], "tags": ["pretend-play", "role-play"], "price": 22.99, "asin": "B01B1UE4Q8", "afflink": "https://www.amazon.com.au/dp/B01B1UE4Q8?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/71idXxOHrrL.jpg", "note": "Lots of characters, and they actually stand up, so they work in pretend play. Going to work in a uniform, then coming home and changing into a home outfit: playing out daily routines.", "search": "Melissa & Doug Julia Magnetic Dress-Up"},
   {"id": "p403", "name": "Melissa & Doug Scoop & Serve Ice Cream Set", "age_min": 48, "age_max": 71, "dev_areas": ["fine", "cognitive", "social", "language"], "tags": ["cooking", "pretend-play", "role-play"], "price": 74.99, "asin": "B06XHQ3G3C", "afflink": "https://www.amazon.com.au/dp/B06XHQ3G3C?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/61jXeH+pI8L.jpg", "note": "It can turn into an ice cream shop, or be a bigger part of a restaurant scene.", "search": "Melissa & Doug Scoop & Serve Ice Cream Set"},
-  {"id": "p404", "name": "Pizza Oven Set", "age_min": 48, "age_max": 71, "dev_areas": ["fine", "cognitive", "social", "language"], "tags": ["cooking", "pretend-play", "role-play"], "price": 20.0, "asin": "", "afflink": "https://link.amazon/B02SJPAqr", "img": "https://m.media-amazon.com/images/I/81Kmxje7LtL._AC_SL1500_.jpg", "note": "This has all the tools a kid needs to run a pizza shop, or maybe an Italian restaurant. Lots of skill opportunities: taking orders, following instructions to prep the pizza, remembering someone's order, practicing money skills and communication.", "search": "Pizza Oven Set"},
+  {"id": "p404", "name": "Pizza Oven Set", "age_min": 48, "age_max": 71, "dev_areas": ["fine", "cognitive", "social", "language"], "tags": ["cooking", "pretend-play", "role-play"], "price": 20.0, "asin": "B0CJNK2F48", "afflink": "https://www.amazon.com.au/dp/B0CJNK2F48?tag=kideraquiz-22", "img": "https://m.media-amazon.com/images/I/81Kmxje7LtL._AC_SL1500_.jpg", "note": "This has all the tools a kid needs to run a pizza shop, or maybe an Italian restaurant. Lots of skill opportunities: taking orders, following instructions to prep the pizza, remembering someone's order, practicing money skills and communication.", "search": "Pizza Oven Set"},
   {"id": "p405", "name": "Pop the Pig", "age_min": 48, "age_max": 59, "dev_areas": ["cognitive", "social", "regulation"], "tags": ["board-game", "turn-taking"], "price": 38.98, "asin": "", "afflink": "https://amzn.to/48rBmSv", "img": "https://m.media-amazon.com/images/I/81CV3G+701S._AC_SL1500_.jpg", "note": "Turn taking, impulse control and numeracy, with plenty of laughs.", "search": "Pop the Pig"},
   {"id": "p406", "name": "Skillmatics Snip Snip Scissor Skills Book", "age_min": 48, "age_max": 71, "dev_areas": ["fine", "cognitive", "language"], "tags": ["books", "storytelling"], "price": 27.0, "asin": "B0CHXWHJQH", "afflink": "https://www.amazon.com.au/dp/B0CHXWHJQH?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/71xF6IAgaIL._AC_SL1500_.jpg", "note": "Twenty-five cutting activities in order: snipping first, then straight lines, then curves.", "search": "Skillmatics Snip Snip Scissor Skills Book"},
   {"id": "p407", "name": "SKLZ Pro Mini Basketball Hoop", "age_min": 48, "age_max": 71, "dev_areas": ["gross", "social", "language"], "tags": ["gross", "movement", "outdoor", "sports"], "price": 46.83, "asin": "B08MWW3NGY", "afflink": "https://www.amazon.com.au/dp/B08MWW3NGY?tag=brittanyot0c-22", "img": "assets/products/sklz-mini-hoop.jpg", "note": "For kids who love throwing, this is a great indoor one. It's a mini hoop with soft foam balls, so you can redirect all the throwing and keep it safe.", "search": "SKLZ Pro Mini Basketball Hoop"},
@@ -137,7 +138,7 @@ const PRODUCTS = [
   {"id": "p413", "name": "Connect 4 (Hasbro)", "age_min": 60, "age_max": 95, "dev_areas": ["cognitive", "social"], "tags": ["board-game", "turn-taking"], "price": 24.99, "asin": "B0FHKZ4BP1", "afflink": "https://www.amazon.com.au/dp/B0FHKZ4BP1?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81ENjThbHuL.jpg", "note": "A great strategy game, with chances for strategic thinking, problem solving and turn taking. Being two-player, it's a good level while they're still getting used to games with rules.", "search": "Connect 4 (Hasbro)"},
   {"id": "p414", "name": "Crayola Inspiration Art Case (140 pieces)", "age_min": 60, "age_max": 107, "dev_areas": ["fine", "cognitive", "selfcare"], "tags": ["art", "craft", "creative", "drawing", "mark-making"], "price": 24.0, "asin": "B07XNWRZKP", "afflink": "https://www.amazon.com.au/dp/B07XNWRZKP?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/71JDCuJS17L.jpg", "note": "A great comprehensive kit with pencils, textas, crayons and some paper. Pull it out, then pack it all away into the case when they're finished.", "search": "Crayola Inspiration Art Case (140 pieces)"},
   {"id": "p415", "name": "Crazy Aaron's Thinking Putty (Eggcellent)", "age_min": 60, "age_max": 107, "dev_areas": ["fine", "sensory", "cognitive", "regulation"], "tags": ["calm-down", "fidget", "sensory", "stretchy", "tactile"], "price": 19.95, "asin": "B0DV97DZLT", "afflink": "https://www.amazon.com.au/dp/B0DV97DZLT?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/715JjmNdKuL.jpg", "note": "This one is just the egg, but click through and look at related products: Crazy Aaron's has lots of different putties. I like the search and find ones, with little pieces hidden inside to look for. Quite mindful, as well as being a fidget. Great for kids who are into slime or benefit from having something to do with their hands.", "search": "Crazy Aaron's Thinking Putty (Eggcellent)", "fam": "putty"},
-  {"id": "p416", "name": "Galt Marble Run 24 Piece", "age_min": 60, "age_max": 71, "dev_areas": ["fine", "cognitive"], "tags": ["cause-effect", "constructive", "open-ended", "problem-solving"], "price": 52.7, "asin": "", "afflink": "https://link.amazon/B07xBN7Bd", "img": "https://m.media-amazon.com/images/I/81j0Z168TmL._AC_SL1500_.jpg", "note": "A great first marble run. Twenty-four pieces is about what a five-year-old can build on their own.", "search": "Galt Marble Run 24 Piece"},
+  {"id": "p416", "name": "Galt Marble Run 24 Piece", "age_min": 60, "age_max": 71, "dev_areas": ["fine", "cognitive"], "tags": ["cause-effect", "constructive", "open-ended", "problem-solving"], "price": 52.7, "asin": "B00DSNQ35W", "afflink": "https://www.amazon.com.au/dp/B00DSNQ35W?tag=kideraquiz-22", "img": "https://m.media-amazon.com/images/I/81j0Z168TmL._AC_SL1500_.jpg", "note": "A great first marble run. Twenty-four pieces is about what a five-year-old can build on their own.", "search": "Galt Marble Run 24 Piece"},
   {"id": "p417", "name": "Hama Beads 4,000 with 3 Pegboards", "age_min": 60, "age_max": 107, "dev_areas": ["fine", "cognitive", "social"], "tags": ["art", "craft", "creative", "open-ended"], "price": 35.05, "asin": "B07BZHYJF4", "afflink": "https://www.amazon.com.au/dp/B07BZHYJF4?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/71UyC4J6dLL._AC_SL1500_.jpg", "note": "For craft lovers. They put tiny beads together to make a creation, then you iron it and the heat sticks the beads together.", "search": "Hama Beads 4,000 with 3 Pegboards"},
   {"id": "p418", "name": "Hot Wheels Track Creator Triple Loop Pack", "age_min": 60, "age_max": 71, "dev_areas": ["fine", "cognitive", "selfcare"], "tags": ["vehicles"], "price": 52.99, "asin": "B0DMW8ZPK5", "afflink": "https://www.amazon.com.au/dp/B0DMW8ZPK5?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/61MzAV0ZBCL.jpg", "note": "Build the track, test the loop, change it when it fails.", "search": "Hot Wheels Track Creator Triple Loop Pack"},
   {"id": "p419", "name": "Inspireyes Kids Walkie Talkies (rechargeable)", "age_min": 60, "age_max": 107, "dev_areas": ["gross", "cognitive", "social", "language"], "tags": ["outdoor", "turn-taking"], "price": 34.19, "asin": "B0CDLVDTVK", "afflink": "https://www.amazon.com.au/dp/B0CDLVDTVK?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/61Z8niwNRGL.jpg", "note": "A fun one that not many people think of, because they're not really in the toy category. They can be used for so many games, and they're great for practicing clear communication.", "search": "Inspireyes Kids Walkie Talkies (rechargeable)"},
@@ -166,13 +167,13 @@ const PRODUCTS = [
   {"id": "p442", "name": "Inscraft Fuse Beads Kit (21,000)", "age_min": 72, "age_max": 83, "dev_areas": ["fine", "cognitive", "social"], "tags": ["art", "craft", "creative", "open-ended"], "price": 36.99, "asin": "B07QSF67HF", "afflink": "https://www.amazon.com.au/dp/B07QSF67HF?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/91FbJXgPNLL.jpg", "note": "A big kit of iron-on beads. Build the design on a pegboard, iron it, and the beads stick together.", "search": "Inscraft Fuse Beads Kit (21,000)"},
   {"id": "p443", "name": "JOYIN Kids Bow and Arrow Set", "age_min": 72, "age_max": 107, "dev_areas": ["gross", "fine", "social"], "tags": ["gross", "movement", "outdoor"], "price": 35.99, "asin": "B0BBZP9442", "afflink": "https://www.amazon.com.au/dp/B0BBZP9442?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81Cpwfh20zL.jpg", "note": "A great way to get them moving while building skills: hand-eye coordination, aiming and the motor skills that go with it.", "search": "JOYIN Kids Bow and Arrow Set"},
   {"id": "p444", "name": "Learning Resources Botley 2.0 Coding Robot", "age_min": 72, "age_max": 107, "dev_areas": ["fine", "cognitive"], "tags": ["STEM", "board-game", "coding", "experiments", "science", "turn-taking"], "price": 132.1, "asin": "B083T58PKM", "afflink": "https://www.amazon.com.au/dp/B083T58PKM?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/61oXEo71duL.jpg", "note": "A good step up for kids who are getting into robots, coding and STEM.", "search": "Learning Resources Botley 2.0 Coding Robot"},
-  {"id": "p445", "name": "Outfoxed!", "age_min": 72, "age_max": 107, "dev_areas": ["cognitive", "social"], "tags": ["board-game", "deduction", "turn-taking"], "price": 52.0, "asin": "", "afflink": "https://link.amazon/B05H9ralx", "img": "https://m.media-amazon.com/images/I/81c8K6IVBhL._AC_SL1500_.jpg", "note": "A cooperative one I bought recently, and it's been so loved by all the kids I've played with. Particularly successful for happy sibling sessions, with no arguing and everyone working together.", "search": "Outfoxed!"},
+  {"id": "p445", "name": "Outfoxed!", "age_min": 72, "age_max": 107, "dev_areas": ["cognitive", "social"], "tags": ["board-game", "deduction", "turn-taking"], "price": 52.0, "asin": "B00UB7P0XY", "afflink": "https://www.amazon.com.au/dp/B00UB7P0XY?tag=kideraquiz-22", "img": "https://m.media-amazon.com/images/I/81c8K6IVBhL._AC_SL1500_.jpg", "note": "A cooperative one I bought recently, and it's been so loved by all the kids I've played with. Particularly successful for happy sibling sessions, with no arguing and everyone working together.", "search": "Outfoxed!"},
   {"id": "p446", "name": "Rainbow Loom Mega Combo Case", "age_min": 72, "age_max": 83, "dev_areas": ["fine", "cognitive"], "tags": ["art", "craft", "creative", "open-ended"], "price": 39.76, "asin": "B085WNTJT1", "afflink": "https://www.amazon.com.au/dp/B085WNTJT1?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/91DpX91zoPL.jpg", "note": "Bracelet making is back this year, and it's fine motor work from start to finish.", "search": "Rainbow Loom Mega Combo Case"},
   {"id": "p447", "name": "Stomp Rocket Dueling Rockets", "age_min": 72, "age_max": 83, "dev_areas": ["gross", "social"], "tags": ["gross", "movement", "outdoor"], "price": 32.95, "asin": "B0CTQQJS7Q", "afflink": "https://www.amazon.com.au/dp/B0CTQQJS7Q?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81BjqWnJLLL._AC_SL1500_.jpg", "note": "Two launch pads, two kids, stomp at the same time and see whose goes higher. Four rockets, no batteries, up to about 60 metres.", "search": "Stomp Rocket Dueling Rockets"},
   {"id": "p448", "name": "Swingball Classic All Surface Set", "age_min": 72, "age_max": 107, "dev_areas": ["gross", "fine", "sensory", "social", "regulation"], "tags": ["gross", "movement", "outdoor", "sports"], "price": 75.95, "asin": "B09GPWQYTL", "afflink": "https://www.amazon.com.au/dp/B09GPWQYTL?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/51JvRnkHNBL.jpg", "note": "An Aussie summer backyard classic. Great for hand-eye coordination and getting them outside.", "search": "Swingball Classic All Surface Set"},
   {"id": "p449", "name": "ThinkFun Rush Hour", "age_min": 72, "age_max": 107, "dev_areas": ["fine", "cognitive", "social"], "tags": ["board-game", "deduction", "problem-solving", "puzzle", "turn-taking"], "price": 42.48, "asin": "B0CZRYZ3K5", "afflink": "https://www.amazon.com.au/dp/B0CZRYZ3K5?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81J2Mi-3lLL.jpg", "note": "It's got some strategy to it, and you can work on it together. 40 challenge cards, from beginner to expert.", "search": "ThinkFun Rush Hour"},
   {"id": "p450", "name": "Ticket to Ride: First Journey", "age_min": 72, "age_max": 107, "dev_areas": ["gross", "cognitive", "social"], "tags": ["board-game", "turn-taking"], "price": 54.99, "asin": "B093SM933P", "afflink": "https://www.amazon.com.au/dp/B093SM933P?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81S5Km93bhL._AC_SL1500_.jpg", "note": "You may have heard of Ticket to Ride, a popular strategy board game. First Journey is the kids' version: claim train routes across the map to connect your cities. Planning ahead, strategy and turn taking.", "search": "Ticket to Ride: First Journey"},
-  {"id": "p451", "name": "Tiger Tribe Shrinkorama: Magical Woodlands", "age_min": 72, "age_max": 107, "dev_areas": ["fine", "cognitive"], "tags": ["art", "craft", "creative"], "price": 22.5, "asin": "", "afflink": "https://link.amazon/B0erDvxvU", "img": "https://m.media-amazon.com/images/I/81PZCPb35jL._AC_SL1500_.jpg", "note": "A great make-your-own charm set. Also cute for making key rings or decorations.", "search": "Tiger Tribe Shrinkorama: Magical Woodlands"},
+  {"id": "p451", "name": "Tiger Tribe Shrinkorama: Magical Woodlands", "age_min": 72, "age_max": 107, "dev_areas": ["fine", "cognitive"], "tags": ["art", "craft", "creative"], "price": 22.5, "asin": "B0HBQCDNYB", "afflink": "https://www.amazon.com.au/dp/B0HBQCDNYB?tag=kideraquiz-22", "img": "https://m.media-amazon.com/images/I/81PZCPb35jL._AC_SL1500_.jpg", "note": "A great make-your-own charm set. Also cute for making key rings or decorations.", "search": "Tiger Tribe Shrinkorama: Magical Woodlands"},
   {"id": "p452", "name": "Catan Junior", "age_min": 84, "age_max": 107, "dev_areas": ["cognitive", "social"], "tags": ["board-game", "turn-taking"], "price": 49.99, "asin": "B007N0KZ64", "afflink": "https://www.amazon.com.au/dp/B007N0KZ64?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81rjLiFzpHL._AC_SL1500_.jpg", "note": "You may have heard of Catan, a popular strategy board game. This is the junior version, if your child likes board games. Collecting resources, trading with the other players and planning ahead.", "search": "Catan Junior"},
   {"id": "p453", "name": "Clay Bead Bracelet Making Kit", "age_min": 84, "age_max": 95, "dev_areas": ["fine", "sensory", "cognitive", "social"], "tags": ["art", "craft", "creative", "open-ended"], "price": 19.99, "asin": "B0BZHQZ4YP", "afflink": "https://www.amazon.com.au/dp/B0BZHQZ4YP?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/81pEHfIZreL.jpg", "note": "A kit for making clay bead charm and friendship bracelets.", "search": "Clay Bead Bracelet Making Kit"},
   {"id": "p454", "name": "Cra-Z-Loom All In One Colossal Loom Studio", "age_min": 84, "age_max": 95, "dev_areas": ["fine", "cognitive"], "tags": ["art", "craft", "creative", "open-ended"], "price": 35.0, "asin": "B0CJXPX71K", "afflink": "https://www.amazon.com.au/dp/B0CJXPX71K?tag=brittanyot0c-22", "img": "https://m.media-amazon.com/images/I/91IcuEEkYiL._AC_SX300_SY300_QL70_ML2_.jpg", "note": "Loom band bracelets, where kids use their creativity to express their style.", "search": "Cra-Z-Loom All In One Colossal Loom Studio"},
@@ -1053,7 +1054,7 @@ const PRODUCTS = [
   {
     id:"p99", name:"Basket Plush Baby Dolls Multicultural Sensory Set (6 Piece)", age_min:12, age_max:36,
     dev_areas:["social","language","sensory","cognitive"], tags:["dolls","pretend-play","nurturing","plush","emotions","social"],
-    price:69, asin:null, afflink:"https://link.amazon/B09VYhCqZ", img:"https://m.media-amazon.com/images/I/71PxArzE0IL._AC_SL1254_.jpg",
+    price:69, asin:null, afflink:"https://www.amazon.com.au/dp/B09P7ZKZPD?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71PxArzE0IL._AC_SL1254_.jpg",
     note:"Six soft, huggable babies with different skin tones, in a basket ready for play. Beautiful for nurturing play, early language, and seeing the whole world reflected back in their toys.",
     search:"multicultural plush baby dolls sensory set basket"
   },
@@ -1077,7 +1078,7 @@ const PRODUCTS = [
   {
     id:"p102", fam:"instrument-set", name:"Lehoo Castle Kids Musical Instruments Set", age_min:12, age_max:60,
     dev_areas:["sensory","language","fine","social"], tags:["music","rhythm","cause-effect","instruments"],
-    price:28, asin:null, afflink:"https://link.amazon/B0f1MuLS1", img:"https://m.media-amazon.com/images/I/718lR46PMYL._AC_SL1500_.jpg",
+    price:28, asin:null, afflink:"https://www.amazon.com.au/dp/B0F52XYSTS?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/718lR46PMYL._AC_SL1500_.jpg",
     note:"Shakers, tambourine, bells. Real instruments small hands can actually play, and loud enough to be satisfying.",
     search:"Lehoo Castle kids musical instruments set toddler"
   },
@@ -1574,399 +1575,399 @@ const PRODUCTS = [
   {
     id:"p175", name:"Animal Barn Playset", age_min:12, age_max:36,
     dev_areas:["social","language","cognitive"], tags:["animals","pretend-play","cause-effect","language"],
-    price:32.99, asin:null, afflink:"https://link.amazon/B0fNJdiYr", img:"https://m.media-amazon.com/images/I/81Wy6HIjoTL._AC_SL1500_.jpg",
+    price:32.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0C36L5KYF?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81Wy6HIjoTL._AC_SL1500_.jpg",
     note:"Open the doors, pop the animals in and out, make the sounds. Simple, and it gets played with daily for a good while.",
     search:"Animal Barn Playset kids"
   },
   {
     id:"p176", name:"Wild Animal Figurines Set", age_min:36, age_max:120,
     dev_areas:["language","cognitive","social"], tags:["animals","pretend-play","small-world","language"], fam:"animal-figures",
-    price:16.5, asin:null, afflink:"https://link.amazon/B0fVx9mcW", img:"https://m.media-amazon.com/images/I/81rAoT7X8uL._AC_SL1500_.jpg",
+    price:16.5, asin:null, afflink:"https://www.amazon.com.au/dp/B00TYO5UKI?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81rAoT7X8uL._AC_SL1500_.jpg",
     note:"A tub of wild animals goes further than almost any toy. Sorting, naming, habitats, storytelling, small world play. It grows with them for years.",
     search:"Wild Animal Figurines Set kids"
   },
   {
     id:"p177", name:"24 Pack Mini Animal Plush Set", age_min:36, age_max:120,
     dev_areas:["social","language","cognitive"], tags:["animals","plush","pretend-play","storytelling"],
-    price:31.99, asin:null, afflink:"https://link.amazon/B05NlgB8R", img:"https://m.media-amazon.com/images/I/9186RDRJomL._AC_SL1500_.jpg",
+    price:31.99, asin:null, afflink:"https://www.amazon.com.au/dp/B01LWU54YY?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/9186RDRJomL._AC_SL1500_.jpg",
     note:"A whole zoo of little soft friends. Brilliant for sorting, counting, hiding games and endless storylines.",
     search:"24 Pack Mini Animal Plush Set kids"
   },
   {
     id:"p178", name:"Skillmatics Guess in 10: Animal Kingdom", age_min:36, age_max:72,
     dev_areas:["language","cognitive","social"], tags:["animals","turn-taking","vocabulary","board-game","questions"], fam:"guess-in-10",
-    price:15.29, asin:null, afflink:"https://link.amazon/B0hIlequT", img:"https://m.media-amazon.com/images/I/81zJwhaGlIL._AC_SX679_.jpg",
+    price:15.29, asin:null, afflink:"https://www.amazon.com.au/dp/B0972SCRL1?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81zJwhaGlIL._AC_SX679_.jpg",
     note:"Ask ten questions and guess the animal. Kids have to think about what to ask, which is the fun of it.",
     search:"Skillmatics Guess in 10: Animal Kingdom kids"
   },
   {
     id:"p179", name:"LEGO Creator 3-in-1 Cute Animals", age_min:96, age_max:120,
     dev_areas:["fine","cognitive"], tags:["animals","constructive","blocks-tiles","problem-solving"], fam:"lego",
-    price:31.49, asin:null, afflink:"https://link.amazon/B0flNdA3S", img:"https://m.media-amazon.com/images/I/81nXrJT7jkL._AC_SX679_.jpg",
+    price:31.49, asin:null, afflink:"https://www.amazon.com.au/dp/B0FPXCHLDX?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81nXrJT7jkL._AC_SX679_.jpg",
     note:"Three different animals from one box. They can pull it apart and build the next one.",
     search:"LEGO Creator 3-in-1 Cute Animals kids"
   },
   {
     id:"p180", name:"Toddler Learning Farm Train Set", age_min:12, age_max:36,
     dev_areas:["cognitive","language","fine"], tags:["animals","cause-effect","sorting","trains"],fam:"train-set",
-    price:45.99, asin:null, afflink:"https://link.amazon/B0iqnQX7s", img:"https://m.media-amazon.com/images/I/81kVIPnqrDL._AC_SX679_.jpg",
+    price:45.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0CYT85XT6?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81kVIPnqrDL._AC_SX679_.jpg",
     note:"Animals, sorting and a train all in one. Lots of cause and effect and early language for little farm fans.",
     search:"Toddler Learning Farm Train Set kids"
   },
   {
     id:"p181", name:"Weighted Dragon Plush", age_min:60, age_max:120,
     dev_areas:["sensory","social"], tags:["deep-pressure","plush","animals","self-regulation","calm-down"],
-    price:57.94, asin:null, afflink:"https://link.amazon/B0dCMfh64", img:"https://m.media-amazon.com/images/I/51VD8R5RN4L._AC_SX679_.jpg",
+    price:57.94, asin:null, afflink:"https://www.amazon.com.au/dp/B0CS3QZ6QW?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/51VD8R5RN4L._AC_SX679_.jpg",
     note:"A weighted plush that sits across the lap or shoulders. Heavy, soft, and it looks like an ordinary toy.",
     search:"Weighted Dragon Plush kids"
   },
   {
     id:"p182", name:"Spot It! Animals Card Game", age_min:48, age_max:72,
     dev_areas:["cognitive","social"], tags:["animals","visual","reaction-time","card-game","turn-taking"],
-    price:17.95, asin:null, afflink:"https://link.amazon/B02X5JKJZ", img:"https://m.media-amazon.com/images/I/71lMRod-nIL._AC_SX679_.jpg",
+    price:17.95, asin:null, afflink:"https://www.amazon.com.au/dp/B07K1X3B9T?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71lMRod-nIL._AC_SX679_.jpg",
     note:"Find the matching animal before anyone else does. Fast, funny, and over quickly.",
     search:"Spot It! Animals Card Game kids"
   },
   {
     id:"p183", name:"Skillmatics Guess in 10: Animal Planet", age_min:72, age_max:120,
     dev_areas:["language","cognitive","social"], tags:["animals","turn-taking","vocabulary","board-game","questions"], fam:"guess-in-10",
-    price:17.99, asin:null, afflink:"https://link.amazon/B00cLKjbI", img:"https://m.media-amazon.com/images/I/81i169CgFhL._AC_SL1500_.jpg",
+    price:17.99, asin:null, afflink:"https://www.amazon.com.au/dp/B07RMJ8SG6?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81i169CgFhL._AC_SL1500_.jpg",
     note:"The step-up version for school age animal lovers. Question asking, deduction and animal facts in one quick game.",
     search:"Skillmatics Guess in 10: Animal Planet kids"
   },
   {
     id:"p184", name:"Skillmatics Guess in 10: Underwater Animals", age_min:96, age_max:120,
     dev_areas:["language","cognitive","social"], tags:["animals","turn-taking","vocabulary","board-game","questions"], fam:"guess-in-10",
-    price:19.99, asin:null, afflink:"https://link.amazon/B0c9Q85km", img:"https://m.media-amazon.com/images/I/81nNa7qaMnL._AC_SL1500_.jpg",
+    price:19.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0972PK65G?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81nNa7qaMnL._AC_SL1500_.jpg",
     note:"Ocean edition for older kids who know their hammerheads from their humpbacks. Deduction and language dressed up as a game.",
     search:"Skillmatics Guess in 10: Underwater Animals kids"
   },
   {
     id:"p185", name:"Farm Animal Memory Cards", age_min:36, age_max:72,
     dev_areas:["cognitive","social"], tags:["animals","memory","turn-taking","card-game"], fam:"memory-cards",
-    price:9.29, asin:null, afflink:"https://link.amazon/B05Xda5t4", img:"https://m.media-amazon.com/images/I/7180poFdu1L._SL1500_.jpg",
+    price:9.29, asin:null, afflink:"https://www.amazon.com.au/dp/1681472775?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/7180poFdu1L._SL1500_.jpg",
     note:"A classic memory game with friendly farm faces. One of the few games where kids genuinely beat the grown-ups.",
     search:"Farm Animal Memory Cards kids"
   },
   {
     id:"p186", name:"I Spy Animals Book", age_min:24, age_max:48,
     dev_areas:["language","cognitive"], tags:["animals","books","visual","language"], fam:"i-spy-book",
-    price:20.21, asin:null, afflink:"https://link.amazon/B0dbjwbzv", img:"https://m.media-amazon.com/images/I/61PYd0Em4LL._SL1000_.jpg",
+    price:20.21, asin:null, afflink:"https://www.amazon.com.au/dp/1549986635?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61PYd0Em4LL._SL1000_.jpg",
     note:"Search the page, find the animal, name it together. Good for a long car trip.",
     search:"I Spy Animals Book kids"
   },
   {
     id:"p187", name:"Melissa & Doug Magnetic Fishing Game", age_min:36, age_max:60,
     dev_areas:["fine","cognitive"], tags:["animals","fine-motor","hand-eye","patience"], fam:"fishing-game",
-    price:16.37, asin:null, afflink:"https://link.amazon/B0aq1iy3i", img:"https://m.media-amazon.com/images/I/817blwa0MZL._AC_SX679_.jpg",
+    price:16.37, asin:null, afflink:"https://www.amazon.com.au/dp/B002105R50?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/817blwa0MZL._AC_SX679_.jpg",
     note:"Steady hands and patience to hook each fish. Quiet, and they ask to do it again.",
     search:"Melissa & Doug Magnetic Fishing Game kids"
   },
   {
     id:"p188", name:"I Spy Ocean Animals Book", age_min:36, age_max:96,
     dev_areas:["language","cognitive"], tags:["animals","books","visual","language"], fam:"i-spy-book",
-    price:19.21, asin:null, afflink:"https://link.amazon/B07qHSBLV", img:"https://m.media-amazon.com/images/I/71cycnoRvdL._SL1000_.jpg",
+    price:19.21, asin:null, afflink:"https://www.amazon.com.au/dp/B096XH1RC9?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71cycnoRvdL._SL1000_.jpg",
     note:"An under the sea seek and find. Quiet, slow, and they'll go back to the same page twice.",
     search:"I Spy Ocean Animals Book kids"
   },
   {
     id:"p189", name:"Skillmatics Search & Find: Animals at Play", age_min:48, age_max:96,
     dev_areas:["cognitive","fine"], tags:["animals","visual","reusable","focus","mark-making"],
-    price:19.99, asin:null, afflink:"https://link.amazon/B00oHlB50", img:"https://m.media-amazon.com/images/I/81nEi3D6b0L._AC_SL1500_.jpg",
+    price:19.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0FBM2TBG6?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81nEi3D6b0L._AC_SL1500_.jpg",
     note:"Wipe clean search and find boards you can use over and over. Good for a cafe or a waiting room.",
     search:"Skillmatics Search & Find: Animals at Play kids"
   },
   {
     id:"p190", name:"Learning Resources Ocean Emotions Seashells", age_min:18, age_max:72,
     dev_areas:["social","language"], tags:["emotions","animals","social","language"],
-    price:72.87, asin:null, afflink:"https://link.amazon/B01nGqvBG", img:"https://m.media-amazon.com/images/I/71AZmaVLNrL._AC_SL1400_.jpg",
+    price:72.87, asin:null, afflink:"https://www.amazon.com.au/dp/B0DRLGK48N?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71AZmaVLNrL._AC_SL1400_.jpg",
     note:"Each little shell friend shows a different feeling. A gentle, hands-on way to name emotions, which is the first step to managing them.",
     search:"Learning Resources Ocean Emotions Seashells kids"
   },
   {
     id:"p191", name:"Baby Einstein Ocean Explorers Bath Pals", age_min:3, age_max:48,
     dev_areas:["sensory","cognitive"], tags:["water","animals","sensory","bath","cause-effect"],
-    price:22.55, asin:null, afflink:"https://link.amazon/B0fe2SAeq", img:"https://m.media-amazon.com/images/I/71e21inAv+L._AC_SL1500_.jpg",
+    price:22.55, asin:null, afflink:"https://www.amazon.com.au/dp/B0DRLHMLV6?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71e21inAv+L._AC_SL1500_.jpg",
     note:"Pouring, squeezing and splashing while they're already in the bath. Makes getting in easier on the nights they resist.",
     search:"Baby Einstein Ocean Explorers Bath Pals kids"
   },
   {
     id:"p192", name:"60 Piece Sea Animals Set", age_min:36, age_max:120,
     dev_areas:["language","cognitive","social"], tags:["animals","pretend-play","small-world","sorting"], fam:"animal-figures",
-    price:18.99, asin:null, afflink:"https://link.amazon/B0flEZ9PK", img:"https://m.media-amazon.com/images/I/71ex794AjeL._AC_SL1500_.jpg",
+    price:18.99, asin:null, afflink:"https://www.amazon.com.au/dp/B00TYO5TAE?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71ex794AjeL._AC_SL1500_.jpg",
     note:"A whole ocean in a tub. Sort them, name them, build underwater worlds. Add water or kinetic sand and it becomes a sensory bin too.",
     search:"60 Piece Sea Animals Set kids"
   },
   {
     id:"p193", name:"60 Piece Farm Animals Set", age_min:36, age_max:120,
     dev_areas:["language","cognitive","social"], tags:["animals","pretend-play","small-world","sorting"], fam:"animal-figures",
-    price:35.27, asin:null, afflink:"https://link.amazon/B05kNAT35", img:"https://m.media-amazon.com/images/I/71utz6V4J2L._AC_SL1500_.jpg",
+    price:35.27, asin:null, afflink:"https://www.amazon.com.au/dp/B00TYO5W8I?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71utz6V4J2L._AC_SL1500_.jpg",
     note:"Sixty farm friends for sorting, matching, counting and small world play. Simple figures like these carry years of play.",
     search:"60 Piece Farm Animals Set kids"
   },
   {
     id:"p194", name:"6 Piece Large Dinosaur Figures Set", age_min:36, age_max:120,
     dev_areas:["language","cognitive","social"], tags:["dinosaurs","animals","pretend-play","small-world"], fam:"animal-figures",
-    price:57.99, asin:null, afflink:"https://link.amazon/B0cNdcdgK", img:"https://m.media-amazon.com/images/I/91J8hbHJvvL._AC_SL1500_.jpg",
+    price:57.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0D3VPPD7S?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/91J8hbHJvvL._AC_SL1500_.jpg",
     note:"Big, realistic dinosaurs that survive being thrown. They end up in sensory bins and buried in the garden.",
     search:"6 Piece Large Dinosaur Figures Set kids"
   },
   {
     id:"p195", name:"Melissa & Doug Pet Vet Play Set", age_min:36, age_max:120,
     dev_areas:["social","language","cognitive"], tags:["animals","pretend-play","role-play","nurturing","empathy"], fam:"vet-set",
-    price:52.9, asin:null, afflink:"https://link.amazon/B07fd56G4", img:"https://m.media-amazon.com/images/I/714NIH2CVFL._AC_SL1500_.jpg",
+    price:52.9, asin:null, afflink:"https://www.amazon.com.au/dp/B074L8RV1F?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/714NIH2CVFL._AC_SL1500_.jpg",
     note:"Check-ups, bandages and a lot of caring talk. The animals get very thoroughly looked after.",
     search:"Melissa & Doug Pet Vet Play Set kids"
   },
   {
     id:"p196", name:"Critter Clinic Vet Set", age_min:24, age_max:120,
     dev_areas:["fine","social","cognitive"], tags:["animals","pretend-play","fine-motor","problem-solving","nurturing"], fam:"vet-set",
-    price:99.99, asin:null, afflink:"https://link.amazon/B07Uw326b", img:"https://m.media-amazon.com/images/I/81EJpdwEpDL._AC_SL1500_.jpg",
+    price:99.99, asin:null, afflink:"https://www.amazon.com.au/dp/B00B16U50C?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81EJpdwEpDL._AC_SL1500_.jpg",
     note:"Six little doors, six keys, and a patient behind each one. Matching key to door, then looking after whoever is inside.",
     search:"Critter Clinic Vet Set kids"
   },
   {
     id:"p197", name:"Hape Puppy Care Clinic Vet Set", age_min:36, age_max:120,
     dev_areas:["social","language","cognitive"], tags:["animals","pretend-play","role-play","nurturing","empathy"], fam:"vet-set",
-    price:49.99, asin:null, afflink:"https://link.amazon/B0dV33seI", img:"https://m.media-amazon.com/images/I/81PQ6knFe0L._AC_SL1500_.jpg",
+    price:49.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0F2FGDGF7?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81PQ6knFe0L._AC_SL1500_.jpg",
     note:"A wooden vet clinic for one very unwell puppy. Lovely thing, and the looking-after play runs for ages.",
     search:"Hape Puppy Care Clinic Vet Set kids"
   },
   {
     id:"p198", name:"Play-Doh Care 'n Carry Vet Set", age_min:36, age_max:120,
     dev_areas:["fine","sensory","social"], tags:["animals","pretend-play","sensory","tactile","nurturing"], fam:"vet-set",
-    price:24.0, asin:null, afflink:"https://link.amazon/B0flFzxTj", img:"https://m.media-amazon.com/images/I/81dNr8hjbNL._AC_SL1500_.jpg",
+    price:24.0, asin:null, afflink:"https://www.amazon.com.au/dp/B099ZY7XLV?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81dNr8hjbNL._AC_SL1500_.jpg",
     note:"Vet play plus playdough in one. Squeezing and rolling the dough strengthens little hands while the caring storylines run.",
     search:"Play-Doh Care 'n Carry Vet Set kids"
   },
   {
     id:"p199", name:"Galt Bubble Lab", age_min:60, age_max:120,
     dev_areas:["cognitive","sensory"], tags:["STEM","science","cause-effect","experiments"], fam:"science-kit",
-    price:22.99, asin:null, afflink:"https://link.amazon/B09RR6znD", img:"https://m.media-amazon.com/images/I/61OVpF+53aL._AC_SL1080_.jpg",
+    price:22.99, asin:null, afflink:"https://www.amazon.com.au/dp/B07M7L1SLN?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61OVpF+53aL._AC_SL1080_.jpg",
     note:"Real bubble experiments with a proper wow factor. Science that feels like magic is exactly how curiosity starts.",
     search:"Galt Bubble Lab kids"
   },
   {
     id:"p200", name:"70 Lab Experiments Science Kit", age_min:96, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","experiments","problem-solving"], fam:"science-kit",
-    price:34.99, asin:null, afflink:"https://link.amazon/B0f9whsfu", img:"https://m.media-amazon.com/images/I/81ooFv9f7kL._AC_SL1500_.jpg",
+    price:34.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0B6CM72TB?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81ooFv9f7kL._AC_SL1500_.jpg",
     note:"Seventy experiments, so weeks of what happens if. Follow the steps and see what you get.",
     search:"70 Lab Experiments Science Kit kids"
   },
   {
     id:"p201", name:"National Geographic Science Magic Kit", age_min:96, age_max:120,
     dev_areas:["cognitive","social"], tags:["STEM","science","experiments","performance"], fam:"science-kit",
-    price:39.99, asin:null, afflink:"https://link.amazon/B0c9bE2RU", img:"https://m.media-amazon.com/images/I/81zJwByLeFL._AC_SL1500_.jpg",
+    price:39.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0FLB4K7CT?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81zJwByLeFL._AC_SL1500_.jpg",
     note:"Science tricks they can perform for the family. Learning the trick and putting on the show are two different jobs, and kids like both.",
     search:"National Geographic Science Magic Kit kids"
   },
   {
     id:"p202", name:"150 Science Experiments Kit", age_min:96, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","experiments","problem-solving"], fam:"science-kit",
-    price:39.99, asin:null, afflink:"https://link.amazon/B09QQhUsc", img:"https://m.media-amazon.com/images/I/818eRP4CCUL._AC_SL1500_.jpg",
+    price:39.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0C5MR3K4T?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/818eRP4CCUL._AC_SL1500_.jpg",
     note:"A big box of proper experiments for the kid who asks why about everything. Most of them they can run themselves.",
     search:"150 Science Experiments Kit kids"
   },
   {
     id:"p203", name:"Doctor Jupiter Girls Science Kit", age_min:72, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","experiments"], fam:"science-kit",
-    price:45.99, asin:null, afflink:"https://link.amazon/B07Woi59A", img:"https://m.media-amazon.com/images/I/71siUaJa5gL._AC_SL1500_.jpg",
+    price:45.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0CG9QG2SF?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71siUaJa5gL._AC_SL1500_.jpg",
     note:"Designed to pull girls into science early, and it works. Hands-on experiments that make STEM feel like it belongs to them.",
     search:"Doctor Jupiter Girls Science Kit kids"
   },
   {
     id:"p204", name:"Electric Circuit Motor Kit", age_min:96, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","circuits","cause-effect","problem-solving"], fam:"circuit-kit",
-    price:19.99, asin:null, afflink:"https://link.amazon/B0gJE5JZz", img:"https://m.media-amazon.com/images/I/61B5GfDiIYL._AC_SL1000_.jpg",
+    price:19.99, asin:null, afflink:"https://www.amazon.com.au/dp/B086WCB5NK?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61B5GfDiIYL._AC_SL1000_.jpg",
     note:"Snap the circuit together and the motor spins. A cheap way in to electronics.",
     search:"Electric Circuit Motor Kit kids"
   },
   {
     id:"p205", name:"Galt Science Lab", age_min:72, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","experiments"], fam:"science-kit",
-    price:34.95, asin:null, afflink:"https://link.amazon/B08KeUwOv", img:"https://m.media-amazon.com/images/I/613uYRsOFoL._AC_SL1080_.jpg",
+    price:34.95, asin:null, afflink:"https://www.amazon.com.au/dp/B06XDD3K8Z?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/613uYRsOFoL._AC_SL1080_.jpg",
     note:"A solid first proper science kit. Clear instructions, real reactions, and the pride of doing it themselves.",
     search:"Galt Science Lab kids"
   },
   {
     id:"p206", name:"Doctor Jupiter Super Science Kit", age_min:72, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","experiments"], fam:"science-kit",
-    price:39.99, asin:null, afflink:"https://link.amazon/B07CeXMth", img:"https://m.media-amazon.com/images/I/81PTUy0feoL._AC_SL1500_.jpg",
+    price:39.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0DM67776T?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81PTUy0feoL._AC_SL1500_.jpg",
     note:"A big variety kit for kids who ask how everything works. Every experiment is a little lesson in following steps and predicting outcomes.",
     search:"Doctor Jupiter Super Science Kit kids"
   },
   {
     id:"p207", name:"Snap Circuits Flight Deck", age_min:96, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","circuits","problem-solving","constructive"], fam:"circuit-kit",
-    price:44.1, asin:null, afflink:"https://link.amazon/B07GEBYcx", img:"https://m.media-amazon.com/images/I/71KOXQhpz5L._AC_SL1268_.jpg",
+    price:44.1, asin:null, afflink:"https://www.amazon.com.au/dp/B0CSZD5FCY?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71KOXQhpz5L._AC_SL1268_.jpg",
     note:"Snap the pieces together and things actually fly. Snap Circuits are the gold standard for teaching real electronics safely.",
     search:"Snap Circuits Flight Deck kids"
   },
   {
     id:"p208", name:"Galt Rainbow Lab", age_min:60, age_max:120,
     dev_areas:["cognitive","sensory"], tags:["STEM","science","experiments","colours"], fam:"science-kit",
-    price:38.24, asin:null, afflink:"https://link.amazon/B03NHkZmm", img:"https://m.media-amazon.com/images/I/61wtOHQBYFL._AC_SL1080_.jpg",
+    price:38.24, asin:null, afflink:"https://www.amazon.com.au/dp/B06XDN7Z88?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61wtOHQBYFL._AC_SL1080_.jpg",
     note:"Colour mixing science with big visual payoffs. Perfect for younger scientists who need to see something happen right now.",
     search:"Galt Rainbow Lab kids"
   },
   {
     id:"p209", name:"Learning Resources Code & Go Robot Mouse", age_min:48, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","coding","problem-solving","sequencing","cause-effect"], fam:"coding-robot",
-    price:60.6, asin:null, afflink:"https://link.amazon/B0b4cnk1L", img:"https://m.media-amazon.com/images/I/81SVjjQPCWL._AC_SL1500_.jpg",
+    price:60.6, asin:null, afflink:"https://www.amazon.com.au/dp/B01B14XK00?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81SVjjQPCWL._AC_SL1500_.jpg",
     note:"Press the arrows, send the mouse off, watch it get the route wrong. Coding with no screen.",
     search:"Learning Resources Code & Go Robot Mouse kids"
   },
   {
     id:"p210", name:"Apitor Coding Robot Building Kit", age_min:96, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","coding","constructive","problem-solving"], fam:"coding-robot",
-    price:89.99, asin:null, afflink:"https://link.amazon/B00HvI7BW", img:"https://m.media-amazon.com/images/I/714gnKxoPSL._AC_SL1500_.jpg",
+    price:89.99, asin:null, afflink:"https://www.amazon.com.au/dp/B083B82JZ7?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/714gnKxoPSL._AC_SL1500_.jpg",
     note:"Build the robot, then code it to move. A genuine step-up project for an older kid ready to be stretched.",
     search:"Apitor Coding Robot Building Kit kids"
   },
   {
     id:"p211", name:"Snap Circuits Junior 100 Experiments", age_min:96, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","circuits","problem-solving"], fam:"circuit-kit",
-    price:65.55, asin:null, afflink:"https://link.amazon/B0fvhynmZ", img:"https://m.media-amazon.com/images/I/91THy3rMlCL._AC_SL1500_.jpg",
+    price:65.55, asin:null, afflink:"https://www.amazon.com.au/dp/B00008BFZH?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/91THy3rMlCL._AC_SL1500_.jpg",
     note:"One hundred circuit projects that snap together safely. Lights, sounds and sirens they built themselves. The confidence payoff is huge.",
     search:"Snap Circuits Junior 100 Experiments kids"
   },
   {
     id:"p212", name:"National Geographic Circuit Maker Electronics Kit", age_min:96, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","circuits","problem-solving"], fam:"circuit-kit",
-    price:120.97, asin:null, afflink:"https://link.amazon/B0aVGjLUz", img:"https://m.media-amazon.com/images/I/91EMQqNa7aL._AC_SL1500_.jpg",
+    price:120.97, asin:null, afflink:"https://www.amazon.com.au/dp/B0D21N1453?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/91EMQqNa7aL._AC_SL1500_.jpg",
     note:"A serious electronics kit for a seriously curious kid. The kind of present that starts a lifelong interest.",
     search:"National Geographic Circuit Maker Electronics Kit kids"
   },
   {
     id:"p213", name:"Snap Circuits BRIC: Bricks & Circuits Kit", age_min:96, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","circuits","constructive","blocks-tiles"], fam:"circuit-kit",
-    price:62.74, asin:null, afflink:"https://link.amazon/B02V1FALM", img:"https://m.media-amazon.com/images/I/61kKPO5qK6L._AC_SL1097_.jpg",
+    price:62.74, asin:null, afflink:"https://www.amazon.com.au/dp/B0FQLRJLKJ?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61kKPO5qK6L._AC_SL1097_.jpg",
     note:"Building bricks meet working circuits. Perfect for a builder who's ready to make their creations light up and move.",
     search:"Snap Circuits BRIC: Bricks & Circuits Kit kids"
   },
   {
     id:"p214", name:"Doctor Jupiter Electricity Kit", age_min:96, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","circuits","experiments"], fam:"circuit-kit",
-    price:39.99, asin:null, afflink:"https://link.amazon/B01o3i6mh", img:"https://m.media-amazon.com/images/I/71iTlefcwNL._AC_SL1000_.jpg",
+    price:39.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0B7MKKF48?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71iTlefcwNL._AC_SL1000_.jpg",
     note:"Hands-on electricity experiments that answer the how does that work questions properly. Great value for the depth you get.",
     search:"Doctor Jupiter Electricity Kit kids"
   },
   {
     id:"p215", name:"Snap Circuits Arcade", age_min:96, age_max:120,
     dev_areas:["cognitive","fine"], tags:["STEM","science","circuits","problem-solving"], fam:"circuit-kit",
-    price:104.82, asin:null, afflink:"https://link.amazon/B027s96N3", img:"https://m.media-amazon.com/images/I/71dyfiqJ3iL._AC_SL1500_.jpg",
+    price:104.82, asin:null, afflink:"https://www.amazon.com.au/dp/B00VKRK7K0?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71dyfiqJ3iL._AC_SL1500_.jpg",
     note:"Build your own working arcade games from circuits. The most motivating version of Snap Circuits for game-loving kids.",
     search:"Snap Circuits Arcade kids"
   },
   {
     id:"p216", name:"UNO Card Game", age_min:84, age_max:120,
     dev_areas:["cognitive","social"], tags:["card-game","turn-taking","colours","numbers","board-game"],
-    price:6.0, asin:null, afflink:"https://link.amazon/B05f6mBWE", img:"https://m.media-amazon.com/images/I/71ozbtH8PbL._AC_SL1500_.jpg",
+    price:6.0, asin:null, afflink:"https://www.amazon.com.au/dp/B005I5M2F8?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71ozbtH8PbL._AC_SL1500_.jpg",
     note:"The classic for a reason. Matching colours and numbers, and coping when someone hits you with a draw four.",
     search:"UNO Card Game kids"
   },
   {
     id:"p217", name:"5 Second Rule Game", age_min:96, age_max:120,
     dev_areas:["language","cognitive","social"], tags:["card-game","language","vocabulary","reaction-time","board-game"],
-    price:9.95, asin:null, afflink:"https://link.amazon/B0hzFxSuN", img:"https://m.media-amazon.com/images/I/61Jb80Mp5oL._AC_SL1200_.jpg",
+    price:9.95, asin:null, afflink:"https://www.amazon.com.au/dp/B077YJT3KN?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61Jb80Mp5oL._AC_SL1200_.jpg",
     note:"Name three things in five seconds. Brilliant for word retrieval and thinking under pressure, and it gets very funny very fast.",
     search:"5 Second Rule Game kids"
   },
   {
     id:"p218", name:"Old Maid Card Game", age_min:48, age_max:120,
     dev_areas:["cognitive","social"], tags:["card-game","turn-taking","matching","board-game"],
-    price:6.45, asin:null, afflink:"https://link.amazon/B0az647MF", img:"https://m.media-amazon.com/images/I/710I31VASCL._AC_SL1500_.jpg",
+    price:6.45, asin:null, afflink:"https://www.amazon.com.au/dp/B0768C28SW?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/710I31VASCL._AC_SL1500_.jpg",
     note:"Simple, quick and a little bit cheeky. Matching, holding a hand of cards, and learning to keep a poker face.",
     search:"Old Maid Card Game kids"
   },
   {
     id:"p219", name:"Monopoly Deal Card Game", age_min:96, age_max:120,
     dev_areas:["cognitive","social"], tags:["card-game","strategy","numbers","turn-taking","board-game"],
-    price:7.0, asin:null, afflink:"https://link.amazon/B050ix1Xh", img:"https://m.media-amazon.com/images/I/81-tKuW1IqL._AC_SL1500_.jpg",
+    price:7.0, asin:null, afflink:"https://www.amazon.com.au/dp/B0CPXCDG65?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81-tKuW1IqL._AC_SL1500_.jpg",
     note:"All the property-dealing fun of Monopoly in fifteen minutes. Strategy, money maths and losing gracefully, without the three-hour meltdown.",
     search:"Monopoly Deal Card Game kids"
   },
   {
     id:"p220", name:"Tapple Word Game", age_min:96, age_max:120,
     dev_areas:["language","cognitive","social"], tags:["word-game","language","vocabulary","letters","reaction-time","board-game"],
-    price:25.0, asin:null, afflink:"https://link.amazon/B06Zhi5Al", img:"https://m.media-amazon.com/images/I/81dTQBmNewL._AC_SL1500_.jpg",
+    price:25.0, asin:null, afflink:"https://www.amazon.com.au/dp/B09QRXD9H1?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81dTQBmNewL._AC_SL1500_.jpg",
     note:"Hit the timer, name a word, don't repeat a letter. Fast word retrieval under pressure, which is exactly the skill kids need for classroom answers.",
     search:"Tapple Word Game kids"
   },
   {
     id:"p221", name:"Guess Who", age_min:72, age_max:95,
     dev_areas:["language","cognitive","social"], tags:["board-game","questions","language","deduction","turn-taking"],
-    price:19.99, asin:null, afflink:"https://link.amazon/B0dW5ZcfA", img:"https://m.media-amazon.com/images/I/81Y72Ho77dL._AC_SL1500_.jpg",
+    price:19.99, asin:null, afflink:"https://www.amazon.com.au/dp/B09KWKKK63?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81Y72Ho77dL._AC_SL1500_.jpg",
     note:"Does your person wear glasses? A lot of thinking about what to ask next, hidden inside a simple game. One I use at work.",
     search:"Guess Who kids"
   },
   {
     id:"p222", name:"Monopoly Junior: Bluey Edition", age_min:60, age_max:120,
     dev_areas:["cognitive","social"], tags:["board-game","numbers","turn-taking","bluey"],
-    price:22.0, asin:null, afflink:"https://link.amazon/B09NDA80D", img:"https://m.media-amazon.com/images/I/81DPZQ6tQYL._AC_SL1500_.jpg",
+    price:22.0, asin:null, afflink:"https://www.amazon.com.au/dp/B09H25VF96?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81DPZQ6tQYL._AC_SL1500_.jpg",
     note:"A first board game with the Heeler family along for the ride. Counting, taking turns, and handling pretend money.",
     search:"Monopoly Junior: Bluey Edition kids"
   },
   {
     id:"p223", name:"Taco Cat Goat Cheese Pizza", age_min:96, age_max:120,
     dev_areas:["cognitive","social"], tags:["card-game","reaction-time","attention","board-game"],
-    price:15.0, asin:null, afflink:"https://link.amazon/B07JR692b", img:"https://m.media-amazon.com/images/I/61NYm2jYMHL._AC_SL1465_.jpg",
+    price:15.0, asin:null, afflink:"https://www.amazon.com.au/dp/B08DY3HY8Y?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61NYm2jYMHL._AC_SL1465_.jpg",
     note:"Say the word, flip the card, slap when they match. Pure attention and impulse control training disguised as chaos.",
     search:"Taco Cat Goat Cheese Pizza kids"
   },
   {
     id:"p224", name:"Pop Up Pirate", age_min:36, age_max:120,
     dev_areas:["fine","cognitive","social"], tags:["board-game","turn-taking","fine-motor","cause-effect","suspense"],
-    price:14.95, asin:null, afflink:"https://link.amazon/B02qOPxKy", img:"https://m.media-amazon.com/images/I/812lSGtI33L._AC_SL1500_.jpg",
+    price:14.95, asin:null, afflink:"https://www.amazon.com.au/dp/B00000JICB?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/812lSGtI33L._AC_SL1500_.jpg",
     note:"Slide the swords in and wait for the pirate to pop. The suspense is unbearable and they beg to play again.",
     search:"Pop Up Pirate kids"
   },
   {
     id:"p225", name:"Jenga", age_min:72, age_max:120,
     dev_areas:["fine","cognitive","social"], tags:["board-game","fine-motor","balance","turn-taking","hand-eye"],
-    price:29.99, asin:null, afflink:"https://link.amazon/B08T6H9Ih", img:"https://m.media-amazon.com/images/I/81xyPFZTrfL._AC_SL1500_.jpg",
+    price:29.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0D87PKYYK?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81xyPFZTrfL._AC_SL1500_.jpg",
     note:"Steady hands, careful planning, and the delicious tension of a wobbling tower. Then the crash.",
     search:"Jenga kids"
   },
   {
     id:"p226", name:"Hedbanz", age_min:72, age_max:120,
     dev_areas:["language","cognitive","social"], tags:["board-game","questions","language","deduction","turn-taking"],
-    price:20.0, asin:null, afflink:"https://link.amazon/B0gkGGvho", img:"https://m.media-amazon.com/images/I/81vv05gBltL._AC_SL1500_.jpg",
+    price:20.0, asin:null, afflink:"https://www.amazon.com.au/dp/B0DQWF41NF?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81vv05gBltL._AC_SL1500_.jpg",
     note:"What am I? Asking the right questions to work out the card on your own head. Question forming and categorising, wrapped in giggles.",
     search:"Hedbanz kids"
   },
   {
     id:"p227", name:"Trouble", age_min:60, age_max:120,
     dev_areas:["cognitive","social"], tags:["board-game","counting","turn-taking","numbers"],
-    price:19.95, asin:null, afflink:"https://link.amazon/B0d42A2h2", img:"https://m.media-amazon.com/images/I/81M3F7FcsyL._AC_SL1500_.jpg",
+    price:19.95, asin:null, afflink:"https://www.amazon.com.au/dp/B08B8WC598?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81M3F7FcsyL._AC_SL1500_.jpg",
     note:"Pop the dice, count the moves, cope with getting sent home. Counting and good sportsmanship practice in every round.",
     search:"Trouble kids"
   },
   {
     id:"p228", name:"Bananagrams", age_min:84, age_max:120,
     dev_areas:["language","cognitive","fine"], tags:["word-game","letters","language","spelling","board-game"],
-    price:19.95, asin:null, afflink:"https://link.amazon/B0cPPgcCJ", img:"https://m.media-amazon.com/images/I/719SDWO2ldL._AC_SL1500_.jpg",
+    price:19.95, asin:null, afflink:"https://www.amazon.com.au/dp/1932188126?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/719SDWO2ldL._AC_SL1500_.jpg",
     note:"Build your own crossword faster than everyone else. Spelling and word building at speed, and the banana pouch travels anywhere.",
     search:"Bananagrams kids"
   },
   {
     id:"p229", name:"Pop-Up Soccer Goal Set", age_min:72, age_max:120,
     dev_areas:["gross","social"], tags:["outdoor","sports","movement","coordination","bilateral"],
-    price:57.0, asin:null, afflink:"https://link.amazon/B02hRPQa8", img:"https://m.media-amazon.com/images/I/81b7qvRpFSL._AC_SL1500_.jpg",
+    price:57.0, asin:null, afflink:"https://www.amazon.com.au/dp/B0DHKXNHP2?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81b7qvRpFSL._AC_SL1500_.jpg",
     note:"A backyard goal turns kicking about into an actual game. Hitting a moving ball takes practice.",
     search:"Pop-Up Soccer Goal Set kids"
   },
   {
     id:"p230", name:"Little Tikes T-Ball Set", age_min:18, age_max:36,
     dev_areas:["gross"], tags:["outdoor","sports","hand-eye","coordination","bilateral"],
-    price:29.0, asin:null, afflink:"https://link.amazon/B06s4CGzx", img:"https://m.media-amazon.com/images/I/61nGSQIlFeL._AC_SL1500_.jpg",
+    price:29.0, asin:null, afflink:"https://www.amazon.com.au/dp/B001EB9F3C?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61nGSQIlFeL._AC_SL1500_.jpg",
     note:"The ball sits still, so they actually connect with it. A better first go than someone pitching at them.",
     search:"Little Tikes T-Ball Set kids"
   },
   {
     id:"p231", name:"Totem Tennis Set", age_min:72, age_max:120,
     dev_areas:["gross"], tags:["outdoor","sports","hand-eye","coordination","reaction-time"],
-    price:75.95, asin:null, afflink:"https://link.amazon/B02Gt20Dt", img:"https://m.media-amazon.com/images/I/51JvRnkHNBL._AC_SL1500_.jpg",
+    price:75.95, asin:null, afflink:"https://www.amazon.com.au/dp/B09GPWQYTL?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/51JvRnkHNBL._AC_SL1500_.jpg",
     note:"An Aussie backyard classic. One kid can play it on their own when nobody else is free.",
     search:"Totem Tennis Set kids"
   },
@@ -2120,14 +2121,14 @@ const PRODUCTS = [
   {
     id:"p253", name:"Crazy Aaron's Thinking Putty", age_min:36, age_max:120,
     dev_areas:["sensory","fine"], tags:["sensory","fidget","hand-strength","tactile","calm-down"], fam:"putty",
-    price:14.99, asin:null, afflink:"https://link.amazon/B0fLOwsag", img:"https://m.media-amazon.com/images/I/81J2cIswLwL._AC_SL1500_.jpg",
+    price:14.99, asin:null, afflink:"https://www.amazon.com.au/s?k=crazy+aaron%27s+thinking+putty&tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81J2cIswLwL._AC_SL1500_.jpg",
     note:"The good putty. Stretch it, snap it, sculpt it. Something for hands that won't sit still.",
     search:"Crazy Aaron's Thinking Putty kids"
   },
   {
     id:"p254", name:"Sensory Stress Cube Set", age_min:36, age_max:120,
     dev_areas:["sensory","fine"], tags:["sensory","fidget","tactile","calm-down","self-regulation"],
-    price:54.99, asin:null, afflink:"https://link.amazon/B05lAF34Z", img:"https://m.media-amazon.com/images/I/61du20U9CcL._AC_SL1280_.jpg",
+    price:54.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0FVLMJH15?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61du20U9CcL._AC_SL1280_.jpg",
     note:"Squeeze, press and squish. A set of stress cubes gives fidgety hands somewhere legal to go during homework, car trips and big feelings.",
     search:"Sensory Stress Cube Set kids"
   },
@@ -2260,21 +2261,21 @@ const PRODUCTS = [
 {
     id:"p273", name:"Electronic Dance Mat", age_min:36, age_max:120,
     dev_areas:["gross","sensory","cognitive"], tags:["music","movement","coordination","cause-effect","dance"],
-    price:45, asin:null, afflink:"https://link.amazon/B06iNCATi", img:"https://m.media-amazon.com/images/I/81hLfap3RGL._AC_SL1500_.jpg",
+    price:45, asin:null, afflink:"https://www.amazon.com.au/dp/B09SYNCBP2?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81hLfap3RGL._AC_SL1500_.jpg",
     note:"Step on the lights and follow the beat. Gets a lot of energy out without anyone leaving the lounge room.",
     search:"kids electronic dance mat music lights"
   },
   {
     id:"p274", name:"Wooden Musical Instruments Set", age_min:36, age_max:120,
     dev_areas:["sensory","fine","social","language"], tags:["music","rhythm","instruments"], fam:"instrument-set",
-    price:40, asin:null, afflink:"https://link.amazon/B0iVEOSjB", img:"https://m.media-amazon.com/images/I/81Rtx8wXZgL._AC_SL1500_.jpg",
+    price:40, asin:null, afflink:"https://www.amazon.com.au/dp/B082NMQ1PN?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81Rtx8wXZgL._AC_SL1500_.jpg",
     note:"A wooden set of shakers, drums and bells. Nicer to listen to than the plastic ones, and they last.",
     search:"wooden musical instruments set kids toddler"
   },
   {
     id:"p275", name:"Boomwhackers Musical Tubes", age_min:36, age_max:144,
     dev_areas:["gross","cognitive","social","sensory"], tags:["music","rhythm","instruments","coordination","social"],
-    price:45, asin:null, afflink:"https://link.amazon/B0i3oE1JP", img:"https://m.media-amazon.com/images/I/710my2-medL._SL1500_.jpg",
+    price:45, asin:null, afflink:"https://www.amazon.com.au/dp/B0161MGSVA?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/710my2-medL._SL1500_.jpg",
     note:"Colour-coded tubes you whack to play real notes. Follow along with YouTube videos to play actual songs together, or grab a song book. Brilliant for music lovers and even better as a family band.",
     search:"Boomwhackers musical tubes kids set"
   },
@@ -2282,84 +2283,84 @@ const PRODUCTS = [
   {
     id:"p276", name:"Aerial Silks / Hammock Swing", age_min:72, age_max:144,
     dev_areas:["gross","sensory"], tags:["sports","movement","vestibular","proprioceptive","climbing","heavy-work","swing"],
-    price:132, asin:null, afflink:"https://link.amazon/B06oSypJO", img:"https://m.media-amazon.com/images/I/51F8lGFpyqL._AC_SL1098_.jpg",
+    price:132, asin:null, afflink:"https://www.amazon.com.au/dp/B07MVB31ML?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/51F8lGFpyqL._AC_SL1098_.jpg",
     note:"Climbing, hanging and spinning, all from one piece of kit. You'll need somewhere sturdy to hang it, and an outdoor monkey bar frame works well.",
     search:"kids aerial silks hammock swing"
   },
   {
     id:"p277", name:"Ninja Warrior Obstacle Course Kit", age_min:72, age_max:144,
     dev_areas:["gross","sensory","cognitive"], tags:["sports","outdoor","movement","climbing","strength","proprioceptive","motor-planning"],
-    price:149, asin:null, afflink:"https://link.amazon/B07EjvjgH", img:"https://m.media-amazon.com/images/I/81HDiwi6VIL._AC_SL1500_.jpg",
+    price:149, asin:null, afflink:"https://www.amazon.com.au/dp/B0B8C7SZXD?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81HDiwi6VIL._AC_SL1500_.jpg",
     note:"A backyard ninja course for climbing, swinging and balancing. You'll need two solid trees or a park to set it up.",
     search:"kids ninja warrior obstacle course slackline kit"
   },
   {
     id:"p278", name:"Cornhole Bean Bag Toss Set (Deluxe)", age_min:60, age_max:144,
     dev_areas:["gross","cognitive","social"], tags:["sports","outdoor","hand-eye","turn-taking","coordination"], fam:"cornhole",
-    price:116, asin:null, afflink:"https://link.amazon/B0iRse7KA", img:"https://m.media-amazon.com/images/I/81X2xOX7UBL._AC_SL1500_.jpg",
+    price:116, asin:null, afflink:"https://www.amazon.com.au/dp/B00UYWQRVK?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81X2xOX7UBL._AC_SL1500_.jpg",
     note:"Toss the bean bags at the board and argue about the score. One the whole family will actually play.",
     search:"cornhole bean bag toss set kids outdoor"
   },
   {
     id:"p279", name:"Cornhole Bean Bag Toss Set (Value)", age_min:60, age_max:144,
     dev_areas:["gross","cognitive","social"], tags:["sports","outdoor","hand-eye","turn-taking","coordination"], fam:"cornhole",
-    price:69, asin:null, afflink:"https://link.amazon/B08ckB90K", img:"https://m.media-amazon.com/images/I/61fR27mq97L._AC_SL1500_.jpg",
+    price:69, asin:null, afflink:"https://www.amazon.com.au/dp/B0BN1PCJC8?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61fR27mq97L._AC_SL1500_.jpg",
     note:"The same bean bag toss fun at a friendlier price. Everyone can join in, including the grandparents.",
     search:"cornhole bean bag toss set kids budget"
   },
   {
     id:"p280", name:"Throw & Catch Game Set (Paddle & Ball)", age_min:36, age_max:144,
     dev_areas:["gross","social"], tags:["sports","outdoor","hand-eye","coordination","bilateral"],
-    price:25, asin:null, afflink:"https://link.amazon/B0fmhyFhJ", img:"https://m.media-amazon.com/images/I/81MnIuR6o-L._AC_SL1500_.jpg",
+    price:25, asin:null, afflink:"https://www.amazon.com.au/dp/B0CLG73LL2?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81MnIuR6o-L._AC_SL1500_.jpg",
     note:"The catch mitts give a big surface area, so little ones learning to catch actually succeed. A fun, forgiving way to build throwing and catching for any age.",
     search:"throw catch game set paddle ball kids"
   },
   {
     id:"p281", name:"Gymnastics Tumbling Mat", age_min:48, age_max:144,
     dev_areas:["gross","sensory"], tags:["sports","gymnastics","movement","proprioceptive","heavy-work","balance"],
-    price:132, asin:null, afflink:"https://link.amazon/B0bXvqh4d", img:"https://m.media-amazon.com/images/I/61quw4sWayL._AC_SL1500_.jpg",
+    price:132, asin:null, afflink:"https://www.amazon.com.au/dp/B0CKPM45R2?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61quw4sWayL._AC_SL1500_.jpg",
     note:"A padded mat that makes cartwheels, rolls and handstands safe to practise at home. Wonderful for the child who is always tumbling, and the landing surface gives peace of mind.",
     search:"kids gymnastics tumbling mat folding"
   },
   {
     id:"p282", fam:"crash-pad", name:"Sensory Crash Pad (Large)", age_min:36, age_max:144,
     dev_areas:["sensory","gross"], tags:["sports","proprioceptive","deep-pressure","heavy-work","sensory","movement"],
-    price:145, asin:null, afflink:"https://link.amazon/B08L9MFbR", img:"https://m.media-amazon.com/images/I/71nrU-d2rqL._AC_SL1500_.jpg",
+    price:145, asin:null, afflink:"https://www.amazon.com.au/dp/B0DNN9SX77?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/71nrU-d2rqL._AC_SL1500_.jpg",
     note:"Made for jumping and crashing into. One for kids who go looking for a heavy landing. Pair it with something safe to climb and jump off.",
     search:"sensory crash pad kids large proprioceptive"
   },
   {
     id:"p283", name:"Adjustable Basketball Hoop", age_min:60, age_max:144,
     dev_areas:["gross","social"], tags:["sports","outdoor","hand-eye","coordination","throwing"],
-    price:139, asin:null, afflink:"https://link.amazon/B00ae7Uec", img:"https://m.media-amazon.com/images/I/61hDmLa1F8L._AC_SL1500_.jpg",
+    price:139, asin:null, afflink:"https://www.amazon.com.au/dp/B0C3HCBJ4P?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/61hDmLa1F8L._AC_SL1500_.jpg",
     note:"Shooting hoops in the driveway, and the height adjusts as they grow. One for the kid who throws everything anyway.",
     search:"kids adjustable basketball hoop outdoor"
   },
   {
     id:"p284", name:"Lehoo Castle Wooden Train Set", age_min:36, age_max:96,
     dev_areas:["fine","cognitive","social","language"], tags:["trains","vehicles","constructive","pretend-play"], fam:"train-set",
-    price:50, asin:null, afflink:"https://link.amazon/B0bJskZ7b", img:"https://m.media-amazon.com/images/I/81BVQzMPE7L._AC_SL1500_.jpg",
+    price:50, asin:null, afflink:"https://www.amazon.com.au/dp/B0DSW56BX7?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81BVQzMPE7L._AC_SL1500_.jpg",
     note:"A lovely combination of trains and construction. I love sets like this with pieces to build a whole story rather than just a track, because they open up such rich pretend play.",
     search:"Lehoo Castle wooden train set construction kids"
   },
   {
     id:"p285", name:"Lehoo Castle Wooden Train Set (Fantasy)", age_min:36, age_max:96,
     dev_areas:["fine","cognitive","social","language"], tags:["trains","vehicles","constructive","pretend-play"], fam:"train-set",
-    price:39.99, asin:null, afflink:"https://link.amazon/B0hgWf7S3", img:"https://m.media-amazon.com/images/I/716SIjBLrML._AC_SL1500_.jpg",
+    price:39.99, asin:null, afflink:"https://www.amazon.com.au/dp/B0DSW57XZJ?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/716SIjBLrML._AC_SL1500_.jpg",
     note:"Trains and construction together, perfect for building a whole fantasy world with princesses and unicorns. Sets with story pieces like this spark so much more pretend play than a track alone.",
     search:"Lehoo Castle wooden train set princesses unicorns"
   },
   {
     id:"p286", name:"60PCS Wooden Train Set", age_min:36, age_max:96,
     dev_areas:["fine","cognitive","social"], tags:["trains","vehicles","constructive","pretend-play","magnetic"], fam:"train-set",
-    price:53, asin:null, afflink:"https://link.amazon/B0gqnEyV5", img:"https://m.media-amazon.com/images/I/81rTOPPP6iL._AC_SL1500_.jpg",
+    price:53, asin:null, afflink:"https://www.amazon.com.au/dp/B0D9LXKVNN?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/81rTOPPP6iL._AC_SL1500_.jpg",
     note:"Trains and construction in one, with fun magnetic pieces added to the mix. Building the story alongside the track makes for really rich, open-ended pretend play.",
     search:"60 piece wooden train set magnetic kids"
   },
   {
     id:"p287", name:"110PCS Montessori Wooden Train Set", age_min:36, age_max:96,
     dev_areas:["fine","cognitive","social","language"], tags:["trains","vehicles","constructive","pretend-play"], fam:"train-set",
-    price:72, asin:null, afflink:"https://link.amazon/B0hFaIL2N", img:"https://m.media-amazon.com/images/I/91e3Z50M2GL._AC_SL1500_.jpg",
+    price:72, asin:null, afflink:"https://www.amazon.com.au/dp/B0DHKS5XYW?tag=kideraquiz-22", img:"https://m.media-amazon.com/images/I/91e3Z50M2GL._AC_SL1500_.jpg",
     note:"This is the ultimate set. If you want to get the lot, this is the one. I absolutely love that you can build a whole town to play out, so the possibilities really are endless.",
     search:"110 piece Montessori wooden train set town kids"
   },
@@ -3273,7 +3274,7 @@ const STOCKING_FILLERS = [
   {
     id:"sf16", name:"Stacking cups", ages:[42],
     dev_areas:["fine", "sensory"], tags:["fine-motor", "water"],
-    price:12.99, afflink:"https://link.amazon/B0aImQeOz",
+    price:12.99, afflink:"https://www.amazon.com.au/dp/B0DZNZLB1V?tag=kideraquiz-22",
     img:"https://m.media-amazon.com/images/I/71wvFaRCtYL._AC_SY300_SX300_QL70_ML2_.jpg",
     note:"Nesting, stacking and size ordering in one set, and they do a second life in the bath and the sandpit as pouring cups."
   },
@@ -3301,7 +3302,7 @@ const STOCKING_FILLERS = [
   {
     id:"sf20", name:"Playdough tool set", ages:[42],
     dev_areas:["fine"], tags:["art", "craft", "fine-motor"],
-    price:15.0, afflink:"https://link.amazon/B062QcCLS",
+    price:15.0, afflink:"https://www.amazon.com.au/dp/B00TPMDNSU?tag=kideraquiz-22",
     img:"https://m.media-amazon.com/images/I/81l-xfDvY-L._AC_SY300_SX300_QL70_ML2_.jpg",
     note:"Rolling and cutting playdough takes some force, and both hands end up doing different jobs."
   },
@@ -3322,21 +3323,21 @@ const STOCKING_FILLERS = [
   {
     id:"sf23", name:"Bingo or dot markers", ages:[42],
     dev_areas:["fine"], tags:["art", "craft"],
-    price:15.0, afflink:"https://link.amazon/B006eXuMy",
+    price:15.0, afflink:"https://www.amazon.com.au/dp/B088PYPBYQ?tag=kideraquiz-22",
     img:"https://m.media-amazon.com/images/I/71MAAb96fHL._AC_SY550_.jpg",
     note:"A fat cylinder to wrap a whole hand around, and aiming each dot at a target takes more control than it looks."
   },
   {
     id:"sf24", name:"Little Brian Bath Paint Sticks, 6 pack", ages:[42, 54, 66],
     dev_areas:["fine", "sensory"], tags:["art", "craft", "fine-motor", "water"],
-    price:11.99, afflink:"https://link.amazon/B0eJVHeSx",
+    price:11.99, afflink:"https://www.amazon.com.au/dp/B091K1DYRN?tag=kideraquiz-22",
     img:"https://m.media-amazon.com/images/I/71PkkiTkE+L._AC_SY300_SX300_QL70_ML2_.jpg",
     note:"Painting in the bath, and it washes straight off the tiles. Twist-up sticks, so no brush, no palette and nothing to clean up afterwards."
   },
   {
     id:"sf25", name:"Dinosaur Pull Back Vehicles, 6 pack", ages:[42, 54, 66, 84],
     dev_areas:["gross"], tags:["gross-motor"],
-    price:15.99, afflink:"https://link.amazon/B0a9LTXsL",
+    price:15.99, afflink:"https://www.amazon.com.au/dp/B0FT8QSH3W?tag=kideraquiz-22",
     img:"https://m.media-amazon.com/images/I/71aTFyPwXIL._AC_SX679_.jpg",
     note:"Pull it back, let it go. One movement, instant result, and six of them means a race. Tiny, so they actually fit in a stocking."
   },
@@ -3399,14 +3400,14 @@ const STOCKING_FILLERS = [
   {
     id:"sf34", name:"Melissa & Doug Scissor Skills Activity Pad", ages:[54, 66],
     dev_areas:["fine", "language"], tags:["fine-motor", "language"],
-    price:9.99, afflink:"https://link.amazon/B02yL8TGS",
+    price:9.99, afflink:"https://www.amazon.com.au/dp/B00EJAEUBC?tag=kideraquiz-22",
     img:"https://m.media-amazon.com/images/I/815YxqMGUzL._SY342_.jpg",
     note:"Cutting practice with the lines already printed for them."
   },
   {
     id:"sf35", name:"Play-Doh Marvel Spider-Man Thwip Squisher Set", ages:[54, 66],
     dev_areas:["cognitive", "fine", "gross", "language", "sensory"], tags:["art", "craft", "gross-motor", "language", "pretend-play", "sensory"],
-    price:14.99, afflink:"https://link.amazon/B0053dVHM",
+    price:14.99, afflink:"https://www.amazon.com.au/dp/B0CSQPFFK9?tag=kideraquiz-22",
     img:"https://m.media-amazon.com/images/I/71GLp4qfGNL._AC_SY300_SX300_QL70_ML2_.jpg",
     note:"Squishing and squeezing dough, wrapped up in a character they already love."
   },
@@ -3532,7 +3533,7 @@ const STOCKING_FILLERS = [
   {
     id:"sf53", name:"LEGO Creator 3 in 1 Cute Hamster 31376", ages:[84],
     dev_areas:["cognitive", "fine"], tags:["art", "craft", "fine-motor", "pretend-play"],
-    price:10.0, afflink:"https://link.amazon/B01490Rqz",
+    price:10.0, afflink:"https://www.amazon.com.au/dp/B0FPXD4D4B?tag=kideraquiz-22",
     img:"https://m.media-amazon.com/images/I/818G-Hjkn5L._AC_SY300_SX300_QL70_ML2_.jpg",
     note:"Three builds from the one box, so it gets pulled apart and rebuilt rather than finished once. Following a picture sequence step by step is its own skill at six."
   },
