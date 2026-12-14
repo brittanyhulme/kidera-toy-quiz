@@ -3937,9 +3937,52 @@ function sanitizeAI(ai,answers,recs=[]){
 }
 
 // ─── EMAIL GATE: unlock results ─────────────────────────────────
+// What each locked pick is "for", in plain words, so the gate can say
+// "I've also picked one for building, one for getting moving..." without
+// giving the products away. First match wins; repeats move to the next match.
+const PICK_FOR=[
+  [p=>p.tags.includes("water"),"water and messy play"],
+  [p=>p.tags.includes("dinosaurs"),"dinosaur play"],
+  [p=>p.tags.some(t=>["constructive","blocks-tiles","lego"].includes(t)),"building"],
+  [p=>p.tags.some(t=>["pretend-play","role-play"].includes(t)),"pretend play"],
+  [p=>p.tags.some(t=>["board-game","card-game","turn-taking"].includes(t)),"games together"],
+  [p=>p.tags.some(t=>["science","STEM","experiments"].includes(t)),"working out how things work"],
+  [p=>p.tags.some(t=>["art","craft","drawing","mark-making"].includes(t)),"art and making"],
+  [p=>p.tags.some(t=>["outdoor","sports","movement","gross-motor","balance","vestibular"].includes(t))||p.dev_areas.includes("gross"),"getting moving"],
+  [p=>p.tags.some(t=>["puzzle","jigsaw","problem-solving","sorting"].includes(t)),"puzzling things out"],
+  [p=>p.tags.some(t=>["books","storytelling"].includes(t))||p.dev_areas.includes("language"),"stories and talking"],
+  [p=>p.tags.includes("music"),"music"],
+  [p=>p.tags.includes("animals"),"animal lovers"],
+  [p=>p.tags.includes("vehicles"),"things that go"],
+  [p=>p.tags.some(t=>["sensory","tactile"].includes(t))||p.dev_areas.includes("sensory"),"sensory play"],
+  [p=>p.dev_areas.includes("regulation"),"calm-down time"],
+  [p=>p.dev_areas.includes("fine"),"busy hands"],
+  [p=>p.dev_areas.includes("social"),"playing with others"],
+];
+function pickForPhrases(toys){
+  const used=new Set();
+  return toys.map(p=>{
+    const safe={tags:p.tags||[],dev_areas:p.dev_areas||[]};
+    const hits=PICK_FOR.filter(([test])=>test(safe)).map(([,label])=>label);
+    const label=hits.find(l=>!used.has(l))||hits[0]||"something a bit different";
+    used.add(label);
+    return label;
+  });
+}
+function joinPhrases(labels){
+  // Group repeats: ["building","building","art"] -> "two for building and one for art"
+  const order=[];const n={};
+  labels.forEach(l=>{if(!n[l]){n[l]=0;order.push(l);}n[l]++;});
+  const words=["","one","two","three","four"];
+  const parts=order.map(l=>(words[n[l]]||n[l])+" for "+l);
+  if(parts.length===1)return parts[0];
+  return parts.slice(0,-1).join(", ")+" and "+parts[parts.length-1];
+}
+
 function EmailGate({recs,onUnlock,isGift}){
   const count=recs.length;
-  const preview=recs.slice(0,2);
+  const preview=recs.slice(0,1);
+  const lockedFor=joinPhrases(pickForPhrases(recs.slice(1)));
   const [email,setEmail] = useState("");
   const [busy,setBusy]   = useState(false);
   const [err,setErr]     = useState("");
@@ -3989,7 +4032,7 @@ function EmailGate({recs,onUnlock,isGift}){
         <img src={LOGO} alt="Kidera" style={{height:56,objectFit:"contain",marginBottom:10}} onError={(e)=>{e.target.style.display="none";}}/>
         <h1 style={{fontSize:"clamp(18px,4vw,26px)",fontWeight:800,color:TEXT,margin:"0 0 6px"}}>Your picks are ready</h1>
         <p style={{fontSize:14,color:TEXT,margin:0,opacity:0.75}}>
-          Here are the top {preview.length} of {count}, matched {isGift ? "to this child" : "to your child"} from a library chosen by a paediatric OT.
+          Here's my top pick of {count}, matched {isGift ? "to this child" : "to your child"} from a library chosen by a paediatric OT.
         </p>
       </div>
       <div style={{maxWidth:560,margin:"0 auto",padding:"0 20px"}}>
@@ -4017,11 +4060,16 @@ function EmailGate({recs,onUnlock,isGift}){
         )}
         <div style={{background:CARD,border:"1px solid "+BORDER,borderRadius:16,padding:"24px 20px",marginTop:18}}>
           <h2 style={{fontSize:18,fontWeight:800,color:TEXT,margin:"0 0 8px"}}>See all {count} picks</h2>
+          {count>1&&(
+            <p style={{fontSize:15,color:TEXT,margin:"0 0 10px",lineHeight:1.5,fontWeight:600}}>
+              I've also picked {lockedFor}.
+            </p>
+          )}
           <p style={{fontSize:15,color:TEXT,margin:"0 0 10px",lineHeight:1.5}}>
-            Pop in your email to see all {count}{isGift ? "" : ", with play ideas"} and why each one suits {isGift ? "this child" : "your child"}.
+            Pop in your email to see them{isGift ? "" : ", with play ideas"} and why each one suits {isGift ? "this child" : "your child"}. You can swap any pick as many times as you like.
           </p>
           <p style={{fontSize:15,color:TEXT,margin:"0 0 14px",lineHeight:1.5}}>
-            You can also swap any pick as many times as you like. I'll keep finding new ones from my library, matched to your answers.
+            You'll also get my free resource hub, with play guides, milestone checklists and the 30 Day Play Calendar.
           </p>
           <form onSubmit={submit} noValidate>
             <input type="email" value={email} onChange={(e)=>setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email"
@@ -4033,7 +4081,7 @@ function EmailGate({recs,onUnlock,isGift}){
             </button>
           </form>
           <p style={{fontSize:12,color:MUTED,margin:"12px 0 0",lineHeight:1.5}}>
-            You'll also get my monthly play and toy ideas, written by me. No spam, unsubscribe any time, and I'll never share your email.
+            You'll also get my monthly play and toy ideas, written by me. Unsubscribe any time, and I'll never share your email.
           </p>
         </div>
       </div>
